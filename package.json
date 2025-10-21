@@ -1,0 +1,35 @@
+{
+  "name": "plex-employees",
+  "version": "0.1.0",
+  "license": "None provided",
+  "private": true,
+  "dependencies": {
+    "body-parser": "^1.18.3",
+    "bookshelf": "^0.14.2",
+    "bookshelf-joi-validator": "^0.2.4",
+    "bootstrap": "^4.2.1",
+    "concurrently": "^3.6.0",
+    "cors": "^2.8.4",
+    "express": "^4.16.3",
+    "font-awesome": "^4.7.0",
+    "joi": "^14.3.1",
+    "knex": "^0.16.3",
+    "lodash": "^4.17.11",
+    "nodemon": "^1.17.5",
+    "react": "^16.4.1",
+    "react-dom": "^16.4.1",
+    "react-router-dom": "^4.3.1",
+    "react-scripts": "1.1.4",
+    "seeds-random": "2.3.7",
+    "sqlite3": "^5.1.7"
+  },
+  "scripts": {
+    "start": "concurrently --kill-others \"node server\" \"npm run start:react-app\"",
+    "start:react-app": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test --env=jsdom",
+    "eject": "react-scripts eject",
+    "custom:build": "nodemon src/scripts/build.js --watch src/data --ext .md",
+    "custom:start": "concurrently --kill-others \"npm run custom:build\" \"npm run start\""
+  }
+}
